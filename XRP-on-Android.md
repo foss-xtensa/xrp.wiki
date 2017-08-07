@@ -1,5 +1,5 @@
 ### Prerequisites:
-- install Android studio (e.g. into ~/Android)
+- install Android studio (e.g. into ~/Android. This instruction was tested with studio version 2.3.3)
 - run AVD manager and create Aarch64-based android virtual device (e.g. for Nexus_5_API_25)
 - install Xtensa tools RG-2017.5 (e.g. into /opt/xtensa/XtDevTools/install/tools/RG-2017.5-linux)
 - install example vision core visionp6cnn_ao_exls
@@ -93,3 +93,4 @@ $ adb shell
 # insmod /data/xrp.ko
 # /data/xrp-linux-nat
 ```
+If all goes well the test application prints debug output and terminates with success (0) exit code.
