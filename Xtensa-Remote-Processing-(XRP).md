@@ -1,1 +1,0 @@
-[[XRP on Android]]
