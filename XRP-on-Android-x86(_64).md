@@ -16,7 +16,7 @@ $ repo sync -f --force-sync --optimized-fetch -d prebuilts/android-emulator
 $ repo sync -f --force-sync --optimized-fetch -d prebuilts/qemu-kernel
 ```
 
-If this is done before the android build the kernel binaries will be copied into the `out/target/product/<product-name>` directory. Otherwise `prebuilts/qemu-kernel/<arch>/3.18/kernel-qemu2` may be copied or linked there manually.
+If this is done before the android build the kernel binaries will be copied by the build process into the `out/target/product/<product-name>` directory. Otherwise `prebuilts/qemu-kernel/<arch>/3.18/kernel-qemu2` may be copied or linked there manually.
 
 ### Rebuilding the Android kernel:
 With the following steps it is possible to rebuild the kernel image from the source.
