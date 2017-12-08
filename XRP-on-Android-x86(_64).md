@@ -29,7 +29,7 @@ $ make -C goldfish ARCH=x86_64 O=`pwd`/build-x86_64-kernel x86_64_ranchu_xrp_def
 $ make -C goldfish ARCH=x86_64 O=`pwd`/build-x86_64-kernel olddefconfig
 $ make -C goldfish ARCH=x86_64 O=`pwd`/build-x86_64-kernel all
 ```
-- at this point the kernel for x86_64 ranchu board with integrated XRP driver is built and located in build-x86_64-kernel/arch/x86_64/boot/bzImage
+- at this point the kernel for x86_64 ranchu board with integrated XRP driver is built and located in build-x86_64-kernel/arch/x86/boot/bzImage
 
 You may disable XRP and modify the kernel configuration through the usual make menuconfig.
 
@@ -46,7 +46,7 @@ $ ../xrp/configure --host=xtensa-elf --enable-dsp --enable-sim --enable-example 
 $ make DSP_COMM_BASE=0xf0000000
 $ cd ..
 ```
-- at this point firmware image build-xrp-dsp-sim/xrp-example/xrp-dsp-sim is built
+- at this point fast simulation firmware image build-xrp-dsp-sim/xrp-example/xrp-dsp-sim is built
 
 ### The XTSC startup script
 Modified Android emulator checks for the START_XTSC environment variable and if it's present it starts $START_XTSC. The variable may point to a script that starts XTSC with the firmware image and cleans up /dev/shm when it gets terminated. Here's an example START_XTSC script that should work with XRP example and be placed at the same level as xrp and build-dsp-sim directories:
