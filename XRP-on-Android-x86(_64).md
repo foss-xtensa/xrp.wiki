@@ -40,16 +40,38 @@ You may disable XRP and modify the kernel configuration through the usual make m
 
 ```
 $ git clone https://github.com/foss-xtensa/xrp.git
-$ mkdir build-xrp-dsp
-$ cd build-xrp-dsp
+$ mkdir build-xrp-dsp-sim
+$ cd build-xrp-dsp-sim
 $ ../xrp/configure --host=xtensa-elf --enable-dsp --enable-sim --enable-example CC=xt-xcc
 $ make DSP_COMM_BASE=0xf0000000
 $ cd ..
 ```
-- at this point firmware image build-xrp-dsp/xrp-example/xrp-dsp-sim is built
+- at this point firmware image build-xrp-dsp-sim/xrp-example/xrp-dsp-sim is built
 
 ### The XTSC startup script
-Modified Android emulator checks for the START_XTSC environment variable and if it's present it starts $START_XTSC. The variable may point to a script that starts XTSC with the firmware image and cleans up /dev/shm when it gets terminated. An example START_XTSC script is available here.
+Modified Android emulator checks for the START_XTSC environment variable and if it's present it starts $START_XTSC. The variable may point to a script that starts XTSC with the firmware image and cleans up /dev/shm when it gets terminated. Here's an example START_XTSC script that should work with XRP example and be placed at the same level as xrp and build-dsp-sim directories:
+```
+#! /bin/bash
+
+function on_exit()
+{
+        [ -z "$(jobs -p)" ] || kill $(jobs -p)
+        echo "Removing these files:"
+        ls -la /dev/shm/S*RAM_L.$$
+        rm -f /dev/shm/S*RAM_L.$$
+}
+
+trap on_exit EXIT
+
+XT_TOOLS=/opt/xtensa/XtDevTools/install/tools/RG-2017.5-linux/XtensaTools
+$XT_TOOLS/bin/xtsc-run \
+        --xtensa-system=$XT_TOOLS/config \
+        --set_xtsc_parm=turbo=true \
+        --define=P6_0_BINARY=`dirname "$0"`/build-xrp-dsp-sim/xrp-example/xrp-dsp-sim \
+        --define=SYSTEM_RAM_L_NAME=SystemRAM_L.$$ \
+        --define=SHARED_RAM_L_NAME=SharedRAM_L.$$ \
+        --include=`dirname "$0"`/xrp/xrp-example/MW-MP/sim/xtsc-run/SubSystem.inc
+```
 
 ### Preparing and running:
 - build fast simulation firmware;
