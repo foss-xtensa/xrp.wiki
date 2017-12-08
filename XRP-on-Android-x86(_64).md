@@ -1,6 +1,6 @@
 XRP may be used on x86_64. In this case some configuration information is provided to the kernel driver by modified Android emulator through the ACPI and some configuration information is hardcoded.
 ### Prerequisites:
-- Android source repo. Prebuilt modified Android emulator and kernels may be synced into it as described [below](#Using).
+- Android source repo. Prebuilt modified Android emulator and kernels may be synced into it as described [below](#using-prebuilt-emulator-and-kernels).
 - install Xtensa tools RG-2017.5 or newer (e.g. into /opt/xtensa/XtDevTools/install/tools/RG-2017.5-linux)
 - install example vision core visionp6cnn_ao_exls
 
