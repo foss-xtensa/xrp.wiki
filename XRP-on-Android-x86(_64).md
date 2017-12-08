@@ -48,6 +48,15 @@ $ cd ..
 ```
 - at this point fast simulation firmware image build-xrp-dsp-sim/xrp-example/xrp-dsp-sim is built
 
+```
+$ mkdir build-xrp-host
+$ cd build-xrp-host
+$ ../xrp/configure --enable-example CFLAGS=-static LDFLAGS=-static
+$ make
+$ cd ..
+```
+- at this point static host side example image build-xrp-host/xrp-example/xrp-linux-nat is built
+
 ### The XTSC startup script
 Modified Android emulator checks for the START_XTSC environment variable and if it's present it starts $START_XTSC. The variable may point to a script that starts XTSC with the firmware image and cleans up /dev/shm when it gets terminated. Here's an example START_XTSC script that should work with XRP example and be placed at the same level as xrp and build-dsp-sim directories:
 ```
