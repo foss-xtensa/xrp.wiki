@@ -44,9 +44,12 @@ $ mkdir build-xrp-dsp-sim
 $ cd build-xrp-dsp-sim
 $ ../xrp/configure --host=xtensa-elf --enable-dsp --enable-sim --enable-example CC=xt-xcc
 $ make DSP_COMM_BASE=0xf0000000
+$ mv xrp-example/xrp-dsp-sim{,0}
+$ make DSP_COMM_BASE=0xf1000000
+$ mv xrp-example/xrp-dsp-sim{,1}
 $ cd ..
 ```
-- at this point fast simulation firmware image build-xrp-dsp-sim/xrp-example/xrp-dsp-sim is built
+- at this point fast simulation firmware images build-xrp-dsp-sim/xrp-example/xrp-dsp-sim{0,1} are built
 
 ```
 $ mkdir build-xrp-host
@@ -76,7 +79,8 @@ XT_TOOLS=/opt/xtensa/XtDevTools/install/tools/RG-2017.5-linux/XtensaTools
 $XT_TOOLS/bin/xtsc-run \
         --xtensa-system=$XT_TOOLS/config \
         --set_xtsc_parm=turbo=true \
-        --define=P6_0_BINARY=`dirname "$0"`/build-xrp-dsp-sim/xrp-example/xrp-dsp-sim \
+        --define=P6_0_BINARY=`dirname "$0"`/build-xrp-dsp-sim/xrp-example/xrp-dsp-sim0 \
+        --define=P6_1_BINARY=`dirname "$0"`/build-xrp-dsp-sim/xrp-example/xrp-dsp-sim1 \
         --define=SYSTEM_RAM_L_NAME=SystemRAM_L.$$ \
         --define=SHARED_RAM_L_NAME=SharedRAM_L.$$ \
         --include=`dirname "$0"`/xrp/xrp-example/MW-MP/sim/xtsc-run/SubSystem.inc
