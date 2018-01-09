@@ -45,7 +45,7 @@ $ cd build-xrp-dsp-sim
 $ ../xrp/configure --host=xtensa-elf --enable-dsp --enable-sim --enable-example CC=xt-xcc
 $ make DSP_COMM_BASE=0xf0000000
 $ mv xrp-example/xrp-dsp-sim{,0}
-$ make DSP_COMM_BASE=0xf1000000
+$ make DSP_COMM_BASE=0xf4000000
 $ mv xrp-example/xrp-dsp-sim{,1}
 $ cd ..
 ```
