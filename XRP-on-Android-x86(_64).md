@@ -43,9 +43,9 @@ $ git clone https://github.com/foss-xtensa/xrp.git
 $ mkdir build-xrp-dsp-sim
 $ cd build-xrp-dsp-sim
 $ ../xrp/configure --host=xtensa-elf --enable-dsp --enable-sim --enable-example CC=xt-xcc
-$ make DSP_COMM_BASE=0xf0000000
+$ make DSP_COMM_BASE=0xf0000000 DSP_LSP=../xrp/xrp-example/MW-MP/P6_0/xtensa-elf/lib/sim-stacklocal
 $ mv xrp-example/xrp-dsp-sim{,0}
-$ make DSP_COMM_BASE=0xf4000000
+$ make DSP_COMM_BASE=0xf4000000 DSP_LSP=../xrp/xrp-example/MW-MP/P6_1/xtensa-elf/lib/sim-stacklocal
 $ mv xrp-example/xrp-dsp-sim{,1}
 $ cd ..
 ```
