@@ -50,6 +50,7 @@ $ mv xrp-example/xrp-dsp-standalone{,1}
 $ cd ..
 ```
 - at this point fast simulation firmware images build-android-dsp/xrp-example/xrp-dsp-standalone{0,1} are built
+- note the ```--disable-threads``` part in configure invocation: multiqueue XRP feature cannot be used with android because there's no queue configuration in the ACPI and there's no IRQ delivery to the XTSC.
 
 ```
 $ mkdir build-android-host-x86_64
