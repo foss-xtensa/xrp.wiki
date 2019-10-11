@@ -102,3 +102,5 @@ $ adb shell
 # /data/xrp-host-hosted
 ```
 If all goes well the test application prints debug output and terminates with success (0) exit code.
+
+Use ```goldfish_xtsc,addr=0xf0000000,size=0x08000000,name=...``` to attach QEMU to a custom shared memory file. ```SharedRAM_L``` is used by default when no name is specified.
